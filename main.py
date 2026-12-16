@@ -9,6 +9,7 @@ try:
 except ModuleNotFoundError:
     from handler import setup_message_routers
 
+
 load_dotenv()
 API_TOKEN = os.getenv("BOT_TOKEN")
 
