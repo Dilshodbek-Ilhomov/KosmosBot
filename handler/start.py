@@ -162,15 +162,20 @@ async def age_value(message, state):
 
 @router.message(F.text == "Viktorina")
 async def quiz(message):
-    q, variants, answer = random.choice(QUIZ)
+    quiz = random.choice(QUIZ)
+
+    q = quiz[0]
+    variants = quiz[1]
+    answer = quiz[2]
     variantlar = ""
     for variant in variants:
         variantlar += variant + "\n"
 
     text = "🧠 Viktorina\n\n"
-    text += "❓ " + q + "\n\n"
-    text += "Variantlar:\n" + variantlar
-    text += "\nJavobni yozing."
+    text = text + "❓ " + q + "\n\n"
+    text = text + "Variantlar:\n"
+    text = text + variantlar
+    text = text + "\nJavobni yozing."
 
     await send(message, text)
 
