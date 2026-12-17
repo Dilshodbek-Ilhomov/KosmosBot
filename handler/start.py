@@ -163,7 +163,8 @@ async def age_value(message, state):
 @router.message(F.text == "Viktorina")
 async def quiz(message):
     q, variants, answer = random.choice(QUIZ)
-    await send(message, f"🧠 Viktorina\n\n❓ {q}\n\nVariantlar: {', '.join(variants)}\n\nJavobni yozing.")
+    text = f"🧠 Viktorina\n\n❓ {q}\n\nVariantlar: {', '.join(variants)}\n\nJavobni yozing."
+    await send(message, text)
 
 
 @router.message(Command("bekor"))
