@@ -32,9 +32,13 @@ def premium_text(text):
     return text, entities
 
 
-async def send(message, text, **kwargs):
+async def send(message, text, reply_markup=None):
     text, entities = premium_text(text)
-    return await message.answer(text, entities=entities, **kwargs)
+    await message.answer(
+        text,
+        entities=entities,
+        reply_markup=reply_markup,
+    )
 
 
 async def send_planet(message, index):
