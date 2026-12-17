@@ -108,10 +108,10 @@ FACTS = [
 
 WEIGHT_JOKES = [
     "😄 Siz aslida semiz emassiz — shunchaki neto planetadasiz",
-    "🪐 Chotam buu sayyorada tarozi sizga qarshi ishlayapti",
-    "🏋️ Og'irlik ko'paydi, lekin sizning o'zingiz o'zgarmadingiz",
+    "🪐 Chotam bu sayyorada tarozi sizga qarshi ishlayapti",
+    "🏋️ Og'irlik ko'paydi, lekin sizning o'zingiz o'zgarmadingiz, afsuski sizga da'vo yo'q",
     "🚀 Yaxshi xabar: agar yerda semiz bo'lsangiz boshqa planetaga keting",
-    "🌌 Siz vazn tashlamadingiz, shunchaki noto'g'ri planetaga keldingiz",
+    "🌌 Siz ves tashlamadingiz, shunchaki noto'g'ri planetaga keldingiz",
 ]
 
 QUIZ = [
