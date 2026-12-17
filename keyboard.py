@@ -23,18 +23,57 @@ def planet_buttons(index):
 
 
 def world_buttons(prefix, kg):
-    rows = []
-    row = []
-    for key in WORLD_ORDER:
-        value = f"{prefix}:{key}:{kg}"
-        row.append(InlineKeyboardButton(text=WORLDS[key]['name'], icon_custom_emoji_id=PREMIUM_EMOJIS.get(WORLDS[key]['emoji']), callback_data=value))
-        if len(row) == 2:
-            rows.append(row)
-            row = []
-    if row:
-        rows.append(row)
-    rows.append([InlineKeyboardButton(text="Hammasi", icon_custom_emoji_id=PREMIUM_EMOJIS["🌍"], callback_data=f"{prefix}:hammasi:{kg}")])
-    return InlineKeyboardMarkup(inline_keyboard=rows)
+    merkuriy = InlineKeyboardButton(
+        text="Merkuriy",
+        icon_custom_emoji_id=PREMIUM_EMOJIS["🌑"],
+        callback_data=f"{prefix}:merkuriy:{kg}",
+    )
+    venera = InlineKeyboardButton(
+        text="Venera",
+        callback_data=f"{prefix}:venera:{kg}",
+    )
+    oy = InlineKeyboardButton(
+        text="Oy",
+        icon_custom_emoji_id=PREMIUM_EMOJIS["🌕"],
+        callback_data=f"{prefix}:oy:{kg}",
+    )
+    mars = InlineKeyboardButton(
+        text="Mars",
+        icon_custom_emoji_id=PREMIUM_EMOJIS["🔴"],
+        callback_data=f"{prefix}:mars:{kg}",
+    )
+    yupiter = InlineKeyboardButton(
+        text="Yupiter",
+        icon_custom_emoji_id=PREMIUM_EMOJIS["🟠"],
+        callback_data=f"{prefix}:yupiter:{kg}",
+    )
+    saturn = InlineKeyboardButton(
+        text="Saturn",
+        icon_custom_emoji_id=PREMIUM_EMOJIS["🪐"],
+        callback_data=f"{prefix}:saturn:{kg}",
+    )
+    uran = InlineKeyboardButton(
+        text="Uran",
+        icon_custom_emoji_id=PREMIUM_EMOJIS["🧊"],
+        callback_data=f"{prefix}:uran:{kg}",
+    )
+    neptun = InlineKeyboardButton(
+        text="Neptun",
+        callback_data=f"{prefix}:neptun:{kg}",
+    )
+    hammasi = InlineKeyboardButton(
+        text="Hammasi",
+        icon_custom_emoji_id=PREMIUM_EMOJIS["🌍"],
+        callback_data=f"{prefix}:hammasi:{kg}",
+    )
+
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [merkuriy, venera],
+        [oy, mars],
+        [yupiter, saturn],
+        [uran, neptun],
+        [hammasi],
+    ])
 
 
 def fact_button():
