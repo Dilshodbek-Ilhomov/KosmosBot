@@ -107,7 +107,7 @@ FACTS = [
 ]
 
 WEIGHT_JOKES = [
-    "😄 Siz aslida semirmadingiz — shunchaki bu sayyorada tortish kuchi kuchliroq.",
+    "😄 Siz aslida semiz emassiz — shunchaki neto planetadasiz.",
     "🪐 Bu sayyorada tarozi sizga qarshi ishlayapti.",
     "🏋️ Og'irlik ko'paydi, lekin sizning o'zingiz o'zgarmadingiz.",
     "🚀 Yaxshi xabar: boshqa sayyorada ozg'inroq ko'rinasiz.",
