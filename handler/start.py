@@ -17,13 +17,10 @@ router = Router()
 
 def premium_text(text):
     entities = []
-    for emoji, emoji_id in PREMIUM_EMOJIS.items():
-        start = 0
-        while True:
-            index = text.find(emoji, start)
-            if index == -1:
-                break
 
+    for emoji, emoji_id in PREMIUM_EMOJIS.items():
+        if emoji in text:
+            index = text.index(emoji)
             entity = types.MessageEntity(
                 type="custom_emoji",
                 offset=len(text[:index].encode("utf-16-le")) // 2,
@@ -31,7 +28,7 @@ def premium_text(text):
                 custom_emoji_id=emoji_id,
             )
             entities.append(entity)
-            start = index + len(emoji)
+
     return text, entities
 
 
