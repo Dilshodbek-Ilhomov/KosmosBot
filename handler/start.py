@@ -76,17 +76,17 @@ async def planets(message):
     await send_planet(message, 1)
 
 
-@router.callback_query(F.data.startswith("planet_"))
+@router.callback_query(F.data.startswith("planet"))
 async def planet(callback: types.CallbackQuery):
-    index = int(callback.data.replace("planet_", ""))
+    index = int(callback.data[-1])
     await callback.answer()
     await callback.message.delete()
     await send_planet(callback.message, index)
 
 
-@router.callback_query(F.data.startswith("compare_"))
+@router.callback_query(F.data.startswith("compare"))
 async def compare(callback):
-    index = int(callback.data.replace("compare_", ""))
+    index = int(callback.data[-1])
     p = get_planet(index)
     ratio = p["diameter"] / PLANETS["yer"]["diameter"]
     await callback.answer(f"{p['name']}: Yerga nisbatan {ratio:.1f}x, tortish kuchi {p['gravity']}x", show_alert=True)
