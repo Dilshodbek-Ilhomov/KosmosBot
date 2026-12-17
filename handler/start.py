@@ -42,7 +42,8 @@ async def send(message, text, reply_markup=None):
 
 
 async def send_planet(message, index):
-    text, entities = premium_text(card(index))
+    text = card(index)
+    text, entities = premium_text(text)
     await message.answer_photo(
         PLANET_PHOTOS[index - 1],
         caption=text,
@@ -52,11 +53,16 @@ async def send_planet(message, index):
 
 
 def card(index):
-    p = PLANETS[PLANET_ORDER[index - 1]]
+    p = get_planet(index)
     return (f"{p['emoji']} {p['name']} — Quyoshdan {index}-sayyora\n"
             f"📏 Diametri: {p['diameter']:,} km\n☀️ Quyoshdan: {p['distance']} mln km\n"
             f"🗓️ 1 yili: {p['year']}\n🔄 O'z o'qi atrofida: {p['rotation']}\n"
             f"🌙 Yo'ldoshlari: {p['moons']}\n💡 {p['fact']}").replace(",", " ")
+
+
+def get_planet(index):
+    planet_name = PLANET_ORDER[index - 1]
+    return PLANETS[planet_name]
 
 
 @router.message(Command("start"))
@@ -81,7 +87,7 @@ async def planet(callback: types.CallbackQuery):
 @router.callback_query(F.data.startswith("compare_"))
 async def compare(callback):
     index = int(callback.data.replace("compare_", ""))
-    p = PLANETS[PLANET_ORDER[index - 1]]
+    p = get_planet(index)
     ratio = p["diameter"] / PLANETS["yer"]["diameter"]
     await callback.answer(f"{p['name']}: Yerga nisbatan {ratio:.1f}x, tortish kuchi {p['gravity']}x", show_alert=True)
 
